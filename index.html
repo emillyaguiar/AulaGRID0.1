@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TestLab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="layout.css">
+</head>
+<body>
+
+<header>
+    <div class="header-inner">
+        <a href="#inicio" class="brand">
+            <span class="brand-nome">TestLab</span>
+        </a>
+        <nav class="nav-menu" aria-label="Navegação principal">
+            <a href="#inicio" class="nav-link">Início</a>
+            <a href="#videos" class="nav-link">Vídeos</a>
+            <a href="#jogos" class="nav-link">Jogos e quiz</a>
+        </nav>
+    </div>
+</header>
+
+<section id="inicio" class="secao-inicio">
+    <p class="tagline">Conhecendo sobre o teste de Software</p>
+
+    <main class="cards-container">
+        <div class="card">
+            <div class="card-titulo"><h2>O que é teste de software?</h2></div>
+            <div class="card-conteudo">
+                <p>É o processo de verificar se um sistema funciona como esperado, identificando erros antes que cheguem ao usuário final. Pode ser manual, feito por uma pessoa, ou automatizado, com scripts e ferramentas.</p>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-titulo"><h2>Qual a importância de testar?</h2></div>
+            <div class="card-conteudo">
+                <p>Testar reduz riscos de falhas em produção, que podem gerar prejuízos financeiros e até colocar vidas em risco. Quanto mais cedo um erro é encontrado, mais barato é corrigi-lo, o que aumenta a confiança da equipe e a qualidade da experiência do usuário.</p>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-titulo"><h2>Sistemas que falharam em testes </h2></div>
+            <div class="card-conteudo">
+                <p>Falhas famosas mostram o custo de testar pouco: o foguete Ariane 5 explodiu em 1996 por um erro de conversão numérica, o sistema Therac-25 causou superdosagens de radiação em pacientes, e a corretora Knight Capital perdeu cerca de 440 milhões de dólares em minutos, em 2012.</p>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-titulo"><h2>Tipos de teste de software</h2></div>
+            <div class="card-conteudo">
+                <p>O teste unitário verifica partes isoladas do código; o de integração avalia módulos combinados; o de sistema simula o uso real; o de regressão garante que mudanças não quebrem o que já funcionava; e há ainda os testes de carga e de aceitação.</p>
+            </div>
+        </div>
+    </main>
+</section>
+
+<div class="secao-divisor" role="separator" aria-hidden="true"></div>
+
+
+<section class="cards-container videos-container" id="videos">
+    <div class="card card-video">
+        <div class="card-titulo"><h2>Vídeo 1</h2></div>
+        <div class="card-conteudo">
+            <div class="video-frame-wrapper" id="video-wrapper-1">
+                 <iframe width="560" height="315" src="https://www.youtube.com/embed/lN0oCx1wPas?si=ugzSYafzVu_Jm2AP" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+    <div class="card card-video">
+        <div class="card-titulo"><h2>Vídeo 2</h2></div>
+        <div class="card-conteudo">
+            <div class="video-frame-wrapper" id="video-wrapper-2">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/FCMYM01Wflc?si=3cRQSWkisZjAooT0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section class="jogos-section" id="jogos">
+    <h2 class="jogos-secao-titulo">Jogos e quiz</h2>
+    <div class="jogos-bloco" id="jogos-container">
+        <p class="jogos-placeholder">Escolha um jogo no menu no canto inferior direito para começar 🎮</p>
+    </div>
+</section>
+
+<div class="fab-jogos">
+    <div class="fab-menu" id="fab-menu">
+        <button class="fab-item" data-jogo="quiz">
+            <span class="fab-icon">❓</span>
+            <span class="fab-label">Quiz</span>
+        </button>
+        <button class="fab-item" data-jogo="memoria">
+            <span class="fab-icon">🧠</span>
+            <span class="fab-label">Jogo da Memória</span>
+        </button>
+        <button class="fab-item" data-jogo="cacapalavras">
+            <span class="fab-icon">🔤</span>
+            <span class="fab-label">Caça-Palavras</span>
+        </button>
+    </div>
+    <button id="btn-fab" aria-label="Abrir menu de jogos">🎮</button>
+</div>
+
+<template id="template-quiz">
+    <h2>Quiz: Teste seus conhecimentos</h2>
+    <p class="jogos-progresso" id="quiz-progresso">Pergunta 1 de 8</p>
+    <form id="quiz-form">
+        <div class="quiz-pergunta ativa" data-resposta="b">
+            <p>O que é teste de software?</p>
+            <label class="quiz-opcao"><input type="radio" name="p1" value="a"> Escrever código novo</label>
+            <label class="quiz-opcao"><input type="radio" name="p1" value="b"> Verificar se o sistema funciona conforme esperado</label>
+            <label class="quiz-opcao"><input type="radio" name="p1" value="c"> Instalar o sistema no servidor</label>
+            <label class="quiz-opcao"><input type="radio" name="p1" value="d"> Criar o design da interface</label>
+        </div>
+        <div class="quiz-pergunta" data-resposta="c">
+            <p>Qual o principal objetivo de testar um software?</p>
+            <label class="quiz-opcao"><input type="radio" name="p2" value="a"> Aumentar o tamanho do código</label>
+            <label class="quiz-opcao"><input type="radio" name="p2" value="b"> Deixar o sistema mais lento</label>
+            <label class="quiz-opcao"><input type="radio" name="p2" value="c"> Encontrar erros antes que cheguem ao usuário final</label>
+            <label class="quiz-opcao"><input type="radio" name="p2" value="d"> Substituir a documentação</label>
+        </div>
+        <div class="quiz-pergunta" data-resposta="b">
+            <p>Testes ajudam a reduzir qual tipo de custo?</p>
+            <label class="quiz-opcao"><input type="radio" name="p3" value="a"> Custo de marketing</label>
+            <label class="quiz-opcao"><input type="radio" name="p3" value="b"> Custo de corrigir falhas depois do lançamento</label>
+            <label class="quiz-opcao"><input type="radio" name="p3" value="c"> Custo de contratação de designers</label>
+            <label class="quiz-opcao"><input type="radio" name="p3" value="d"> Custo de hospedagem</label>
+        </div>
+        <div class="quiz-pergunta" data-resposta="a">
+            <p>Qual desses é um exemplo famoso de falha de software?</p>
+            <label class="quiz-opcao"><input type="radio" name="p4" value="a"> O bug do Ariane 5 (foguete explodiu por erro de software)</label>
+            <label class="quiz-opcao"><input type="radio" name="p4" value="b"> O lançamento do primeiro iPhone</label>
+            <label class="quiz-opcao"><input type="radio" name="p4" value="c"> A criação do HTML</label>
+            <label class="quiz-opcao"><input type="radio" name="p4" value="d"> O primeiro e-mail enviado</label>
+        </div>
+        <div class="quiz-pergunta" data-resposta="d">
+            <p>Teste unitário verifica principalmente:</p>
+            <label class="quiz-opcao"><input type="radio" name="p5" value="a"> O sistema inteiro de uma vez</label>
+            <label class="quiz-opcao"><input type="radio" name="p5" value="b"> Apenas o design visual</label>
+            <label class="quiz-opcao"><input type="radio" name="p5" value="c"> A velocidade da internet</label>
+            <label class="quiz-opcao"><input type="radio" name="p5" value="d"> Uma unidade isolada de código, como uma função</label>
+        </div>
+        <div class="quiz-pergunta" data-resposta="b">
+            <p>Teste de integração serve para verificar:</p>
+            <label class="quiz-opcao"><input type="radio" name="p6" value="a"> Apenas um botão da tela</label>
+            <label class="quiz-opcao"><input type="radio" name="p6" value="b"> Se diferentes módulos do sistema funcionam bem juntos</label>
+            <label class="quiz-opcao"><input type="radio" name="p6" value="c"> O preço do produto</label>
+            <label class="quiz-opcao"><input type="radio" name="p6" value="d"> A cor de fundo do site</label>
+        </div>
+        <div class="quiz-pergunta" data-resposta="c">
+            <p>Teste de carga (load testing) avalia:</p>
+            <label class="quiz-opcao"><input type="radio" name="p7" value="a"> A ortografia dos textos</label>
+            <label class="quiz-opcao"><input type="radio" name="p7" value="b"> O layout em telas pequenas</label>
+            <label class="quiz-opcao"><input type="radio" name="p7" value="c"> Como o sistema se comporta sob alto volume de uso</label>
+            <label class="quiz-opcao"><input type="radio" name="p7" value="d"> A quantidade de cores usadas</label>
+        </div>
+        <div class="quiz-pergunta" data-resposta="a">
+            <p>Teste de regressão é feito para:</p>
+            <label class="quiz-opcao"><input type="radio" name="p8" value="a"> Garantir que novas mudanças não quebraram funcionalidades já existentes</label>
+            <label class="quiz-opcao"><input type="radio" name="p8" value="b"> Criar novas funcionalidades</label>
+            <label class="quiz-opcao"><input type="radio" name="p8" value="c"> Mudar o nome do projeto</label>
+            <label class="quiz-opcao"><input type="radio" name="p8" value="d"> Deletar o banco de dados</label>
+        </div>
+        <div class="quiz-navegacao">
+            <button type="button" id="btn-anterior">Anterior</button>
+            <button type="button" id="btn-proxima">Próxima</button>
+            <button type="button" id="btn-verificar" style="display:none;">Verificar</button>
+            <button type="button" id="btn-tentar-novamente" style="display:none;">Tentar novamente</button>
+        </div>
+        <div id="quiz-resultado"></div>
+    </form>
+</template>
+
+<template id="template-memoria">
+    <h2>Jogo da Memória</h2>
+    <p class="jogos-progresso" id="memoria-status">Encontre todos os pares!</p>
+    <div class="memoria-grid" id="memoria-grid"></div>
+    <div class="quiz-navegacao">
+        <button type="button" id="btn-reiniciar-memoria">🔀 Embaralhar novamente</button>
+    </div>
+</template>
+
+<template id="template-cacapalavras">
+    <h2>Caça-Palavras</h2>
+    <p class="jogos-progresso" id="cp-status">Encontre as palavras escondidas</p>
+    <div class="cp-grid" id="cp-grid"></div>
+    <div class="quiz-navegacao">
+        <button type="button" id="btn-reiniciar-cp">🔀 Embaralhar novamente</button>
+    </div>
+</template>
+
+<script src="quiz.js"></script>
+<div vw class="enabled">
+
+    <div vw-access-button class="active"></div>
+
+    <div vw-plugin-wrapper>
+      <div class="vw-plugin-top-wrapper"></div>
+    </div>
+
+  </div>
+
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+
+  <script>
+
+    new window.VLibras.Widget('https://vlibras.gov.br/app')
+
+  </script>
+</body>
+</html>
